@@ -1,0 +1,91 @@
+# {{projectTitle}} Claude Contract
+
+## Stack & Commands
+
+- Language: {{languageLabel}}
+- App framework: Next.js App Router
+- Styling: Tailwind CSS
+- Database: {{databaseLabel}}
+- Authentication: {{authLabel}}
+- UI components: {{uiLabel}}
+- State management: {{stateLabel}}
+- Test runner: Vitest
+
+Commands:
+
+```bash
+npm run dev
+npm run build
+npm run lint
+npm run test
+npm run test:components
+npm run test:hooks
+```
+
+## 3-Layer Architecture
+
+- Layer 1: `~/.claude/CLAUDE.md` is personal guidance and is not committed.
+- Layer 2: `./CLAUDE.md` is this project contract and is committed.
+- Layer 3: `Context.md` inside each module is pulled in explicitly with `@path/Context.md`.
+
+Use Layer 2 for repository-wide decisions. Use Layer 3 when working inside a module that needs local rules, test routing, and gotchas.
+
+## Module Conventions
+
+When creating any new module, such as `src/lib/`, `src/validation/`, or `src/utils/`:
+
+1. Add a `Context.md` inside it with purpose, rules, and gotchas.
+2. Point `Context.md` to its test suite: `npm run test:[bucket]`.
+3. Add the corresponding test script to `package.json`, for example:
+
+```json
+{
+  "test:lib": "vitest run tests/lib",
+  "test:validation": "vitest run tests/validation",
+  "test:utils": "vitest run tests/utils"
+}
+```
+
+4. Create the matching `tests/` subfolder alongside the source module's test bucket.
+
+See `src/components/Context.md` and `src/hooks/Context.md`; these follow the pattern.
+
+Never create a module without its Context.md.
+Never add a test without wiring its `test:*` script.
+
+{{#if includeModelRouting}}
+## Model Tier Routing Table
+
+| Tier | Model | Use for |
+|------|---------------|----------------------------------------------|
+| 0 | Ollama local | Classification, routing, summarization |
+| 1 | Claude Haiku | Structured tasks needing API-quality output |
+| 2 | Claude Sonnet | Primary reasoning, code, multi-step tasks |
+| 3 | Claude Opus | Highest-stakes decisions, irreversible ops |
+
+Before any API call: assign a Tier. Start at 0. Escalate only with justification.
+
+{{/if}}
+## Hard Prohibitions
+
+{{#each hardProhibitions}}
+- {{this}}
+{{/each}}
+
+## Claude Code Plugins
+
+{{#each selectedPlugins}}
+- {{this}}
+{{/each}}
+
+## Context To Complete
+
+Describe what this app does, its target users, and its core features here after setup.
+
+## End-of-Setup Prompt Reminder
+
+Tip: Run this prompt after setup to complete your CLAUDE.md:
+
+```text
+"Describe what this app does, its target users, and its core features so I can complete the CLAUDE.md context section."
+```

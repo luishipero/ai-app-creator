@@ -1,0 +1,33 @@
+{
+  "name": "create-ai-app",
+  "version": "0.1.0",
+  "description": "Scaffold production-ready Next.js apps optimized for AI-assisted development.",
+  "bin": {
+    "create-ai-app": "bin/create-ai-app.js"
+  },
+  "scripts": {
+    "build": "npm pack",
+    "test": "node --test",
+    "test:unit": "node --test tests/*.test.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "README.md"
+  ],
+  "keywords": [
+    "nextjs",
+    "scaffold",
+    "claude",
+    "ai"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@clack/prompts": "^0.8.2",
+    "execa": "^9.5.2",
+    "fs-extra": "^11.2.0",
+    "handlebars": "^4.7.8",
+    "update-notifier": "^7.3.1"
+  },
+  "devDependencies": {}
+}
